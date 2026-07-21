@@ -5,15 +5,80 @@ name = input("Please enter your name:")
 
 print(f"Hello, {name.strip().capitalize()} \nLet's create a strong password.")
 
-password_length =int(input("How many characters would you like your password to have? (8-16)"))
+valid_length = False
 
-include_uppercase = input("Include uppercase? (y/n)")
+while valid_length == False:
+    
+    password_length =int(input("How many characters would you like your password to have? (8-16)"))
 
-include_lowercase = input("Include lowercase? (y/n)")
+    if  8 <= password_length <= 16:
 
-include_numbers = input("Include numbers? (y/n)")
+       valid_length = True
+        
+    else:
 
-include_special = input("Include special characters? (y/n)")
+        print("Invalid input! Please enter a number between 1 and 16")
+
+Invalid_option = False
+
+while Invalid_option == False:
+
+    include_uppercase = input("Include uppercase? (y/n)")
+
+    if include_uppercase in ['y', 'yes', 'n', 'no']:
+
+
+        Invalid_option = True
+
+    else:
+
+        print("Invalid option! Please enter (y/n)")    
+
+
+Invalid_option = False
+
+while Invalid_option == False:
+
+    include_lowercase = input("Include lowercase? (y/n)")
+
+    if include_lowercase in ['y', 'yes', 'n', 'no']:
+
+        Invalid_option = True
+
+    else:
+
+        print("Invalid option! Please enter (y/n)")    
+
+
+
+Invalid_option = False
+
+while Invalid_option == False:
+
+    include_numbers = input("Include numbers? (y/n)")
+
+    if include_numbers in ['y', 'yes', 'n', 'no']:
+
+        Invalid_option = True
+
+    else:
+
+        print("Invalid option! Please enter (y/n)")    
+
+Invalid_option = False
+
+while Invalid_option == False:
+
+    include_special = input("Include special characters? (y/n)")
+
+    if include_special in ['y', 'yes', 'n', 'no']:
+
+        Invalid_option = True
+
+    else:
+
+        print("Invalid option! Please enter (y/n)")    
+
 
 import string
 
@@ -47,7 +112,7 @@ for length in range(password_length):
 
      x = x + random.choice(final_choice)
 
-print(f"Your password:\n {x}")
+print(f"Great!\nYour password:\n{x}")
 
 
 
