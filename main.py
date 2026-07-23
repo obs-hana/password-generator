@@ -17,67 +17,31 @@ while valid_length == False:
         
     else:
 
-        print("Invalid input! Please enter a number between 1 and 16")
+        print("Invalid input! Please enter a number between 8 and 16")
 
-Invalid_option = False
+def ask(question):
 
-while Invalid_option == False:
+    invalid_option = False
 
-    include_uppercase = input("Include uppercase? (y/n)")
+    while invalid_option == False:
 
-    if include_uppercase in ['y', 'yes', 'n', 'no']:
+            x = input(question)
 
+            if x in ['y', 'yes', 'n', 'no']:
 
-        Invalid_option = True
+                invalid_option = True
 
-    else:
+                return x
 
-        print("Invalid option! Please enter (y/n)")    
+            else:
 
+                print("Invalid option! Please enter (y/n)")    
 
-Invalid_option = False
+include_uppercase = ask("Include uppercase? (y/n)")
+include_lowercase = ask("Include lowercase? (y/n)")
+include_numbers = ask("Include numbers? (y/n)")
+include_special = ask("Include special characters? (y/n)")
 
-while Invalid_option == False:
-
-    include_lowercase = input("Include lowercase? (y/n)")
-
-    if include_lowercase in ['y', 'yes', 'n', 'no']:
-
-        Invalid_option = True
-
-    else:
-
-        print("Invalid option! Please enter (y/n)")    
-
-
-
-Invalid_option = False
-
-while Invalid_option == False:
-
-    include_numbers = input("Include numbers? (y/n)")
-
-    if include_numbers in ['y', 'yes', 'n', 'no']:
-
-        Invalid_option = True
-
-    else:
-
-        print("Invalid option! Please enter (y/n)")    
-
-Invalid_option = False
-
-while Invalid_option == False:
-
-    include_special = input("Include special characters? (y/n)")
-
-    if include_special in ['y', 'yes', 'n', 'no']:
-
-        Invalid_option = True
-
-    else:
-
-        print("Invalid option! Please enter (y/n)")    
 
 
 import string
@@ -104,15 +68,23 @@ if include_special == 'y' or include_special == 'yes' :
 
     final_choice = final_choice + special_characters
 
+if final_choice == " ":
 
-import random
+    print(f"Error: Please select at least one chracter type to generate a password.")
 
-x = " "
-for length in range(password_length):
 
-     x = x + random.choice(final_choice)
+else:
 
-print(f"Great!\nYour password:\n{x}")
+    import random
+
+    password = " "
+
+    for length in range(password_length):
+
+        password = password + random.choice(final_choice)
+
+    print(f"Great!\nYour password:\n{password}")
+
 
 
 
